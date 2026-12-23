@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/400-italic.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { @apply overflow-x-clip bg-zinc-950 font-sans text-zinc-100 antialiased; }
+  section[id] { @apply scroll-mt-20; }
+  button:not(:disabled) { cursor: pointer; }
+  ::selection { @apply bg-blue-500/40; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
